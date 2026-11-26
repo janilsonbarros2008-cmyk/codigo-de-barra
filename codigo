@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mãos que Ensinam — Aprender juntos. Incluir sempre.</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#eef3ff;--ink:#14213d;--mute:#4a5878;--blue:#1d4ed8;--navy:#0f2a7a;--yel:#ffc933;--tur:#14b8a6;--pur:#7c4dcc;--card:#fff;--line:#d6e0f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1533;--bg2:#101d45;--ink:#eaf0ff;--mute:#b4c2e8;--blue:#7da2ff;--card:#14224f;--line:#27397a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1533;--bg2:#101d45;--ink:#eaf0ff;--mute:#b4c2e8;--blue:#7da2ff;--card:#14224f;--line:#27397a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Nunito,system-ui,sans-serif}
+h1,h2,h3{line-height:1.15;margin:0 0 .6rem;font-weight:900}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--blue)}p{margin:0 0 1rem;max-width:68ch}
+a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;text-decoration:none;font-size:1.05rem}
+.brand svg{width:40px;height:40px}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:.35rem .7rem;border-radius:99px;font-weight:600;font-size:.92rem}
+nav a:hover{background:rgba(255,255,255,.16)}
+#mb{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:10px;padding:.3rem .7rem;font:inherit;font-weight:800}
+@media(max-width:860px){#mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:.6rem 1rem 1rem;flex-direction:column}nav.open{display:flex}}
+section{padding:4rem 1.2rem}.in{max-width:1080px;margin:auto}.alt{background:var(--bg2)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue) 70%);color:#fff;padding:4rem 1.2rem 5rem;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+@media(max-width:800px){.hero .in{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem)}.hero h1 span{display:block;color:var(--yel)}
+.btn{display:inline-block;background:var(--yel);color:#14213d;font-weight:900;padding:.85rem 1.6rem;border-radius:99px;text-decoration:none;box-shadow:0 4px 0 #c99a0c;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:50px}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:1.2rem;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card .ic{font-size:1.9rem;display:block;margin-bottom:.3rem}.card h3{font-size:1.1rem}
+.card .more{display:none;color:var(--mute);font-size:.95rem;margin-top:.4rem}.card[aria-expanded="true"] .more{display:block}
+.card[aria-expanded="true"]{border-color:var(--pur)}
+.steps{counter-reset:s;display:grid;gap:1rem;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:1rem;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:1rem 1.2rem}
+.steps li:before{content:counter(s);flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font-weight:900}
+.steps b{display:block;font-size:1.1rem}
+.note{border-left:6px solid var(--yel);background:var(--card);padding:1rem 1.2rem;border-radius:0 14px 14px 0;margin-top:1.5rem}
+.bar{margin:.7rem 0}.bar div{height:14px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.badges span{padding:.35rem .9rem;border-radius:99px;font-weight:800;color:#14213d}
+.two{display:grid;gap:1.5rem;grid-template-columns:1fr 1fr}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.pub{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pub div{background:var(--card);border-top:6px solid var(--tur);border-radius:14px;padding:1rem;border-left:2px solid var(--line);border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.pub div:nth-child(2n){border-top-color:var(--pur)}.pub div:nth-child(3n){border-top-color:var(--yel)}
+footer{background:var(--navy);color:#fff;padding:2.5rem 1.2rem}footer .in{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+footer p{margin:.2rem 0}
+#top{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--yel);color:#14213d;font-size:1.4rem;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+#top.show{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#inicio" aria-label="Mãos que Ensinam — início">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M12 38c0-8 6-14 12-14l8 4 8-4c6 0 12 6 12 14l-12 12H24z" fill="#1d4ed8"/><circle cx="32" cy="16" r="7" fill="#ffc933"/><path d="M18 40l14 8 14-8" stroke="#14b8a6" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="14" cy="22" r="3" fill="#7c4dcc"/><circle cx="50" cy="22" r="3" fill="#7c4dcc"/></svg>
+Mãos que Ensinam</a>
+<button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#objetivos">Objetivos</a><a href="#metodologia">Metodologia</a><a href="#plataforma">Plataforma</a><a href="#publico">Público</a><a href="#resultados">Resultados</a><a href="#analise">Desafios</a></nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="in">
+<div>
+<h1>Aprender juntos.<span>Incluir sempre.</span></h1>
+<p>Mãos que Ensinam é uma plataforma digital que prepara alunos tutores para acompanhar colegas com comprometimento cognitivo e necessidades educacionais específicas, com empatia, informação e apoio especializado.</p>
+<a class="btn" href="#sobre">Conheça nosso projeto</a>
+</div>
+<svg viewBox="0 0 400 320" role="img" aria-label="Ilustração de estudantes diversos aprendendo juntos ao redor de um livro aberto">
+<circle cx="200" cy="160" r="150" fill="rgba(255,255,255,.12)"/>
+<path d="M90 230l110 24 110-24v-20l-110 24-110-24z" fill="#fff"/><path d="M200 234v20" stroke="#14b8a6" stroke-width="4"/>
+<g><circle cx="110" cy="130" r="26" fill="#ffc933"/><rect x="82" y="158" width="56" height="62" rx="24" fill="#14b8a6"/></g>
+<g><circle cx="200" cy="100" r="28" fill="#f2b38a"/><rect x="170" y="130" width="60" height="70" rx="26" fill="#7c4dcc"/></g>
+<g><circle cx="290" cy="130" r="26" fill="#8a5a3c"/><rect x="262" y="158" width="56" height="62" rx="24" fill="#ffc933"/></g>
+<path d="M135 175q32 16 50-8M265 175q-32 16-50-8" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<text x="200" y="40" text-anchor="middle" font-size="34">✋🤝✋</text>
+</svg>
+</div>
+<svg class="wave" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50V20q300 40 600 10t600-10v30z" fill="#fff"/></svg>
+</section>
+
+<section id="sobre"><div class="in rv two">
+<div><h2>Sobre o projeto</h2>
+<p>O Mãos que Ensinam nasce da compreensão de que a inclusão acontece no dia a dia da escola, na relação entre estudantes. Alunos tutores, quando bem preparados, ajudam colegas com necessidades educacionais específicas a participar, aprender e ganhar autonomia.</p>
+<p>A plataforma reúne formação acessível, orientações práticas e acompanhamento psicopedagógico para que a tutoria seja segura, respeitosa e eficaz.</p></div>
+<div class="note"><b>Por que isso importa?</b><p>Uma escola inclusiva precisa de profissionais, e também de colegas que saibam se comunicar com empatia e apoiar sem excluir ou superproteger.</p></div>
+</div></section>
+
+<section id="objetivos" class="alt"><div class="in rv">
+<h2>Objetivos</h2>
+<p><b>Objetivo geral:</b> formar alunos tutores para acompanhar, com empatia e preparo, estudantes com necessidades educacionais específicas, promovendo uma escola mais inclusiva.</p>
+<div class="grid">
+<button class="card" aria-expanded="false"><span class="ic">🎓</span><h3>Capacitar alunos tutores</h3><span class="more">Formação gradual, com linguagem simples e prática.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">📚</span><h3>Conteúdos acessíveis</h3><span class="more">Materiais pensados para diferentes formas de aprender e de acessar a tela.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">💬</span><h3>Inclusão e comunicação empática</h3><span class="more">Estratégias para escutar, explicar e apoiar com respeito.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🧠</span><h3>Acompanhamento psicopedagógico</h3><span class="more">Orientação especializada para tutores durante todo o processo.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🌱</span><h3>Autonomia e participação</h3><span class="more">O apoio existe para ampliar a independência do estudante, não para substituí-la.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">⚖️</span><h3>Igualdade de oportunidades</h3><span class="more">Condições justas para que todos aprendam e participem da vida escolar.</span></button>
+</div></div></section>
+
+<section id="metodologia"><div class="in rv">
+<h2>Metodologia</h2>
+<ol class="steps">
+<li><div><b>Formação dos alunos tutores</b>Base de conhecimento sobre inclusão, direitos e postura de tutoria.</div></li>
+<li><div><b>Trilhas de aprendizagem por microlearning</b>Conteúdos curtos e objetivos, para estudar no seu ritmo.</div></li>
+<li><div><b>Orientações práticas sobre inclusão e neurodivergência</b>Situações reais da sala de aula e como agir diante delas.</div></li>
+<li><div><b>Acompanhamento psicopedagógico</b>Apoio de profissionais para tirar dúvidas e ajustar estratégias.</div></li>
+<li><div><b>Monitoramento e avaliação das tutorias</b>Registro e análise para melhorar continuamente o projeto.</div></li>
+</ol></div></section>
+
+<section id="plataforma" class="alt"><div class="in rv">
+<h2>Funcionalidades da plataforma</h2>
+<p>Recursos previstos. Toque nos cards para saber mais.</p>
+<div class="grid">
+<button class="card" aria-expanded="false"><span class="ic">🧭</span><h3>Trilhas de capacitação</h3><span class="more">Caminhos organizados por tema e nível.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">💊</span><h3>Pílulas de aprendizagem</h3><span class="more">Lições rápidas para aprender em poucos minutos.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">📖</span><h3>Materiais educativos</h3><span class="more">Textos, vídeos e guias em formatos acessíveis.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🔍</span><h3>Área de acompanhamento</h3><span class="more">Visão do caminho percorrido e dos próximos passos.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🗨️</span><h3>Chat de suporte</h3><span class="more">Canal para dúvidas com a equipe de apoio.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">📝</span><h3>Registro de atividades</h3><span class="more">Anotações das tutorias realizadas.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🏅</span><h3>Medalhas e níveis</h3><span class="more">Reconhecimento do progresso a cada etapa concluída.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">📊</span><h3>Relatórios de desempenho</h3><span class="more">Indicadores para acompanhar a evolução do projeto.</span></button>
+</div>
+<div class="note"><b>Exemplo visual de níveis de progresso</b>
+<div class="bar" data-w="85"><div><i style="background:var(--tur)"></i></div></div>
+<div class="bar" data-w="60"><div><i style="background:var(--pur)"></i></div></div>
+<div class="bar" data-w="35"><div><i style="background:var(--yel)"></i></div></div>
+<div class="badges"><span style="background:var(--yel)">🥉 Iniciante</span><span style="background:var(--tur)">🥈 Tutor</span><span style="background:#c9b3f5">🥇 Tutor referência</span></div>
+<p style="margin-top:.8rem;font-size:.9rem;color:var(--mute)">Ilustração do conceito. Os valores não representam dados reais.</p></div>
+</div></section>
+
+<section id="publico"><div class="in rv">
+<h2>Público-alvo</h2>
+<p>O projeto busca atender estudantes com diferentes necessidades, respeitando que cada pessoa é única e que o diagnóstico não define o potencial.</p>
+<div class="pub">
+<div><h3>TEA</h3>Transtorno do Espectro Autista</div>
+<div><h3>TDAH</h3>Transtorno do Déficit de Atenção e Hiperatividade</div>
+<div><h3>Dislexia</h3>Dificuldades específicas de leitura e escrita</div>
+<div><h3>Deficiência intelectual</h3>Apoio ao ritmo e às formas de aprender</div>
+<div><h3>Síndrome de Down</h3>Estímulo à autonomia e à participação</div>
+</div></div></section>
+
+<section id="resultados" class="alt"><div class="in rv">
+<h2>Resultados esperados</h2>
+<div class="grid">
+<div class="card">✅ Tutores mais preparados</div><div class="card">✅ Maior compreensão sobre inclusão</div><div class="card">✅ Melhor interação entre estudantes</div>
+<div class="card">✅ Desenvolvimento da autonomia</div><div class="card">✅ Fortalecimento da aprendizagem colaborativa</div><div class="card">✅ Ambiente escolar mais acessível e acolhedor</div>
+</div>
+<div class="note"><b>Importante:</b> estes são resultados esperados e estão sujeitos à avaliação durante a implementação do projeto.</div>
+</div></section>
+
+<section id="analise"><div class="in rv">
+<h2>Análise crítica</h2>
+<div class="grid">
+<button class="card" aria-expanded="false"><span class="ic">🎯</span><h3>Formação dos tutores</h3><span class="more">Manter qualidade e continuidade da formação, sem sobrecarregar os estudantes e respeitando o papel de cada um.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">♿</span><h3>Acessibilidade digital</h3><span class="more">Garantir contraste, leitura simples, navegação por teclado e compatibilidade com leitores de tela.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🩺</span><h3>Acompanhamento especializado</h3><span class="more">Contar com profissionais disponíveis. A tecnologia não substitui esse suporte.</span></button>
+<button class="card" aria-expanded="false"><span class="ic">🧩</span><h3>Necessidades individuais</h3><span class="more">Cada estudante é diferente: as estratégias precisam ser ajustadas e revistas sempre.</span></button>
+</div></div></section>
+
+<section id="conclusao" class="alt"><div class="in rv">
+<h2>Conclusão</h2>
+<p>A tecnologia pode contribuir para uma educação mais inclusiva, desde que esteja associada à empatia, ao acompanhamento humano e ao respeito às diferenças. São as mãos que ensinam, e também as que acolhem, que fazem a inclusão acontecer.</p>
+<a class="btn" href="#inicio">Voltar ao início</a>
+</div></section>
+</main>
+
+<footer><div class="in">
+<div><b>MÃOS QUE ENSINAM</b><p>Aprender juntos. Incluir sempre.</p></div>
+<div><p><b>Instituição:</b> CETI Des. José de Arimathea Tito</p><p><b>Regional:</b> 3ª GRE</p><p><b>Município:</b> Piripiri – PI</p></div>
+<div><p><b>Orientador:</b> Fábio Mamede da Silva</p></div>
+</div></footer>
+<button id="top" aria-label="Voltar ao início">↑</button>
+
+<script>
+var mb=document.getElementById('mb'),nav=document.getElementById('nav');
+mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nav.onclick=function(){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)};
+document.querySelectorAll('button.card').forEach(function(c){c.onclick=function(){c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true')}});
+var t=document.getElementById('top');t.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+addEventListener('scroll',function(){t.classList.toggle('show',scrollY>500)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('.bar').forEach(function(b){b.querySelector('i').style.width=b.dataset.w+'%'});io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+</script>
+</body>
+</html>
